@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Междугороднее такси — ЛНР, ДНР, Крым и вся Россия</title>
+<style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family:'Segoe UI', Arial, sans-serif; background:#0d1117; color:#e6e6e6; line-height:1.6; }
+    .container { max-width:1100px; margin:0 auto; padding:0 20px; }
+
+    /* HERO */
+    .hero { background:linear-gradient(135deg,#1a2332 0%,#0d1117 60%,#1f2a1a 100%); padding:80px 0 60px; text-align:center; }
+    .hero h1 { font-size:36px; color:#ffffff; letter-spacing:1px; margin-bottom:16px; }
+    .hero .accent { color:#d4af37; }
+    .hero-subtitle { font-size:18px; color:#b8c4d0; max-width:700px; margin:0 auto; }
+    .geo-badges { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:22px; }
+    .geo-badges span { background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.25); border-radius:30px; padding:8px 20px; color:#fff; font-size:14px; }
+    .hero-buttons { margin-top:36px; display:flex; gap:16px; justify-content:center; flex-wrap:wrap; }
+    .btn { display:inline-block; padding:16px 36px; border-radius:8px; font-size:17px; font-weight:600; text-decoration:none; transition:.2s; }
+    .btn-tg { background:#2aabee; color:#fff; }
+    .btn-tg:hover { background:#1e9de0; }
+    .btn-call { background:#d4af37; color:#111; }
+    .btn-call:hover { background:#e5c04a; }
+
+    /* SECTIONS */
+    section { padding:60px 0; }
+    .section-title { font-size:28px; color:#fff; text-align:center; margin-bottom:40px; }
+    .section-title .accent { color:#d4af37; }
+
+    /* MILITARY */
+    .military { background:linear-gradient(135deg,#1c2b18,#24361f); border-top:3px solid #4a7a2f; border-bottom:3px solid #4a7a2f; }
+    .mil-card { background:rgba(255,255,255,.05); border:1px solid rgba(212,175,55,.35); border-radius:12px; padding:36px; max-width:800px; margin:0 auto; }
+    .mil-card h3 { color:#d4af37; font-size:22px; margin-bottom:16px; }
+    .mil-card ul { list-style:none; margin:18px 0; }
+    .mil-card li { padding:8px 0 8px 30px; position:relative; }
+    .mil-card li::before { content:"✔"; position:absolute; left:0; color:#4a7a2f; font-weight:bold; }
+
+    /* CAR CLASSES */
+    .classes { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:24px; }
+    .class-card { background:#161c26; border:1px solid #2a3546; border-radius:12px; padding:28px; transition:.2s; }
+    .class-card:hover { border-color:#d4af37; transform:translateY(-4px); }
+    .class-card .icon { font-size:40px; margin-bottom:12px; }
+    .class-card h3 { color:#d4af37; font-size:20px; margin-bottom:8px; }
+    .class-card .models { color:#8fa3b8; font-size:14px; margin-bottom:12px; }
+    .class-card ul { list-style:none; font-size:14px; color:#c4ccd6; }
+    .class-card li { padding:4px 0; }
+    .class-card .price { margin-top:14px; font-size:14px; color:#d4af37; font-weight:600; }
+
+    /* ROUTES */
+    .routes { background:#11161f; }
+    .route-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; }
+    .route-item { background:#161c26; border:1px solid #2a3546; border-radius:10px; padding:18px 22px; display:flex; justify-content:space-between; align-items:center; }
+    .route-item .name { font-weight:600; color:#fff; }
+    .route-item .note { font-size:13px; color:#8fa3b8; }
+
+    /* HOW */
+    .steps { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:24px; max-width:900px; margin:0 auto; }
+    .step { text-align:center; padding:24px; }
+    .step .num { width:52px; height:52px; border-radius:50%; background:#d4af37; color:#111; font-size:22px; font-weight:700; display:flex; align-items:center; justify-content:center; margin:0 auto 14px; }
+    .step h4 { color:#fff; margin-bottom:8px; font-size:17px; }
+    .step p { font-size:14px; color:#b8c4d0; }
+
+    /* CONTACT */
+    .contact { background:linear-gradient(135deg,#1a2332,#11161f); text-align:center; }
+    .contact .phone { font-size:28px; color:#d4af37; font-weight:700; margin:16px 0; }
+    .contact p { color:#b8c4d0; margin-bottom:8px; }
+
+    footer { background:#0a0e14; padding:24px 0; text-align:center; color:#6b7686; font-size:13px; }
+
+    /* FLOATING TG */
+    .tg-float { position:fixed; bottom:24px; right:24px; width:60px; height:60px; border-radius:50%; background:#2aabee; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 20px rgba(42,171,238,.5); z-index:99; transition:.2s; }
+    .tg-float:hover { transform:scale(1.1); }
+    .tg-float svg { width:30px; height:30px; fill:#fff; }
+
+    @media (max-width:600px){ .hero h1{font-size:24px;} .btn{padding:14px 24px; font-size:15px;} }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+    <div class="container">
+        <h1>МЕЖДУГОРОДНЕЕ ТАКСИ<br><span class="accent">ПО ЛНР, ДНР, КРЫМУ И ВСЕЙ РОССИИ</span></h1>
+        <p class="hero-subtitle">Комфортные поездки на дальние расстояния от 200 км — по всем направлениям, без подсадки. Военным — приоритет и особые условия.</p>
+        <div class="geo-badges">
+            <span>🚗 Авто по всей РФ</span>
+            <span>🚗 ЛНР</span>
+            <span>🚗 ДНР</span>
+            <span>🚗 Крым</span>
+            <span>🚗 Все направления</span>
+            <span>🚗 Без подсадки</span>
+        </div>
+        <div class="hero-buttons">
+            <a class="btn btn-tg" href="https://t.me/89601350208">✈️ Написать в Telegram</a>
+            <a class="btn btn-call" href="tel:+79601350208">📞 8 960 135-02-08</a>
+        </div>
+    </div>
+</div>
+
+<!-- MILITARY -->
+<section class="military">
+    <div class="container">
+        <h2 class="section-title">🪖 <span class="accent">Отдельные условия для военнослужащих</span></h2>
+        <div class="mil-card">
+            <h3>Приоритет для военных — всегда</h3>
+            <p>Понимаем специфику службы. Для военнослужащих и их семей работаем в приоритетном режиме — машина подаётся в первую очередь, в любое время суток.</p>
+            <ul>
+                <li>Приоритетная подача авто — военные едут первыми</li>
+                <li>Доставка к части, пункту сбора или командировке</li>
+                <li>Машины по всей РФ, ЛНР, ДНР и Крыму — поедем в любом направлении</li>
+                <li>Без подсадки — машина едет только для вас и ваших сослуживцев</li>
+                <li>Гибкая оплата: наличные, перевод, возможна оплата родными из дома</li>
+                <li>Ночные рейсы — без наценки</li>
+                <li>Помощь с багажом и большие сумки</li>
+            </ul>
+            <a class="btn btn-tg" href="https://t.me/89601350208">✈️ Заказать для военных в Telegram</a>
+        </div>
+    </div>
+</section>
+
+<!-- CLASSES -->
+<section>
+    <div class="container">
+        <h2 class="section-title">Классы <span class="accent">автомобилей</span></h2>
+        <div class="classes">
+            <div class="class-card">
+                <div class="icon">🚗</div>
+                <h3>Стандарт</h3>
+                <p class="models">Lada Vesta, Kia Rio, Hyundai Solaris</p>
+                <ul>
+                    <li>Кондиционер</li>
+                    <li>Багаж до 3 мест</li>
+                    <li>До 4 пассажиров</li>
+                </ul>
+                <div class="price">Цена — по запросу у диспетчера</div>
+            </div>
+            <div class="class-card">
+                <div class="icon">🚙</div>
+                <h3>Комфорт+</h3>
+                <p class="models">Toyota Camry, Kia Optima, Skoda Octavia</p>
+                <ul>
+                    <li>Климат-контроль</li>
+                    <li>Повышенный комфорт сидений</li>
+                    <li>Вода и зарядка для телефона</li>
+                </ul>
+                <div class="price">Цена — по запросу у диспетчера</div>
+            </div>
+            <div class="class-card">
+                <div class="icon">🚘</div>
+                <h3>Бизнес</h3>
+                <p class="models">Mercedes E-class, BMW 5, Audi A6</p>
+                <ul>
+                    <li>Кожаный салон</li>
+                    <li>Максимум тишины и комфорта</li>
+                    <li>Для деловых поездок и особого случая</li>
+                </ul>
+                <div class="price">Цена — по запросу у диспетчера</div>
+            </div>
+            <div class="class-card">
+                <div class="icon">🚐</div>
+                <h3>Минивен</h3>
+                <p class="models">Mercedes Vito, Kia Carnival, Hyundai H-1</p>
+                <ul>
+                    <li>До 7 пассажиров</li>
+                    <li>Много места для багажа</li>
+                    <li>Идеально для семьи или группы</li>
+                </ul>
+                <div class="price">Цена — по запросу у диспетчера</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ROUTES -->
+<section class="routes">
+    <div class="container">
+        <h2 class="section-title">Популярные <span class="accent">маршруты</span></h2>
+        <div class="route-list">
+            <div class="route-item"><span class="name">Луганск — Ростов-на-Дону</span><span class="note">и обратно</span></div>
+            <div class="route-item"><span class="name">Донецк — Ростов-на-Дону</span><span class="note">и обратно</span></div>
+            <div class="route-item"><span class="name">Луганск — Москва</span><span class="note">и обратно</span></div>
+            <div class="route-item"><span class="name">Донецк — Москва</span><span class="note">и обратно</span></div>
+            <div class="route-item"><span class="name">Луганск — Симферополь</span><span class="note">Крым, и обратно</span></div>
+            <div class="route-item"><span class="name">Донецк — Краснодар</span><span class="note">и обратно</span></div>
+        </div>
+        <p style="text-align:center;color:#8fa3b8;margin-top:24px;font-size:14px;">Едем по любым направлениям по всей России, ЛНР, ДНР и Крыму — ваш маршрут в списке не обязателен. Просто напишите, куда ехать.</p>
+    </div>
+</section>
+
+<!-- HOW -->
+<section>
+    <div class="container">
+        <h2 class="section-title">Как <span class="accent">заказать</span></h2>
+        <div class="steps">
+            <div class="step">
+                <div class="num">1</div>
+                <h4>Связь с Максом</h4>
+                <p>Напишите в Telegram или позвоните: <b>+7 960 135-02-08</b></p>
+            </div>
+            <div class="step">
+                <div class="num">2</div>
+                <h4>Назовите маршрут</h4>
+                <p>Откуда, куда, когда и сколько человек. Диспетчер лично озвучит цену</p>
+            </div>
+            <div class="step">
+                <div class="num">3</div>
+                <h4>Подача авто</h4>
+                <p>Военные — в приоритете. Подача точно в оговорённое время</p>
+            </div>
+            <div class="step">
+                <div class="num">4</div>
+                <h4>Поездка</h4>
+                <p>Без подсадки, с комфортом и по-человечески. Довезём до места</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact">
+    <div class="container">
+        <h2 class="section-title">Свяжитесь <span class="accent">прямо сейчас</span></h2>
+        <p>Диспетчер Макс на связи — ответим быстро, цену озвучим лично</p>
+        <div class="phone">8 960 135-02-08</div>
+        <div class="hero-buttons">
+            <a class="btn btn-tg" href="https://t.me/89601350208">✈️ Написать в Telegram</a>
+            <a class="btn btn-call" href="tel:+79601350208">📞 Позвонить</a>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">Междугороднее такси по всей России, ЛНР, ДНР и Крыму • Диспетчер Макс • 8 960 135-02-08</div>
+</footer>
+
+<!-- FLOATING TELEGRAM -->
+<a class="tg-float" href="https://t.me/89601350208" aria-label="Telegram">
+    <svg viewBox="0 0 24 24"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-.99.93c-.23.23-.42.42-.83.42z"/></svg>
+</a>
+
+</body>
+</html>
